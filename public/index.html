@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igisoro Multiplayer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle">
+        <button id="themeToggleBtn">🌓 Toggle Theme</button>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- LANDING SCREEN -->
+        <div id="landingScreen" class="screen active">
+            <div class="hero-container">
+                <div class="animated-seeds-bg">
+                    <div class="floating-seed s1"></div>
+                    <div class="floating-seed s2"></div>
+                    <div class="floating-seed s3"></div>
+                    <div class="floating-seed s4"></div>
+                    <div class="floating-seed s5"></div>
+                </div>
+                <h1 class="hero-title">IGISORO</h1>
+                <p class="hero-subtitle">The Timeless Strategic Board Game</p>
+                <div class="hero-buttons">
+                    <button id="landingGuestBtn" class="hero-btn primary-btn pulse-glow">Play as Guest (vs AI)</button>
+                    <button id="landingLoginBtn" class="hero-btn secondary-btn">Multiplayer Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN SCREEN -->
+        <div id="loginScreen" class="screen">
+            <div class="glass-panel">
+                <h1>Igisoro</h1>
+                <p>The timeless strategic board game</p>
+                <div class="input-group">
+                    <input type="text" id="usernameInput" placeholder="Enter your display name" maxlength="15" autocomplete="off">
+                    <button id="loginBtn" class="primary-btn">Join Lobby</button>
+                    <button id="backToLandingBtn" class="text-btn">Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOBBY SCREEN -->
+        <div id="lobbyScreen" class="screen">
+            <div class="glass-panel">
+                <h2>Lobby</h2>
+                <p>Welcome, <span id="displayUsername" class="highlight"></span></p>
+                
+                <div class="lobby-actions">
+                    <div class="action-card">
+                        <h3>Create Room</h3>
+                        <button id="createRoomBtn" class="primary-btn">Host a Game</button>
+                    </div>
+                    <div class="divider">OR</div>
+                    <div class="action-card">
+                        <h3>Join Room</h3>
+                        <input type="text" id="joinRoomInput" placeholder="Enter Room Code" autocomplete="off">
+                        <button id="joinRoomBtn" class="secondary-btn">Join Game</button>
+                    </div>
+                    <div class="divider">OR</div>
+                    <div class="action-card">
+                        <h3>Single Player</h3>
+                        <button id="lobbyAIBtn" class="primary-btn pulse-glow">Play vs AI</button>
+                    </div>
+                </div>
+                <div id="lobbyError" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="room-info">Room: <span id="currentRoomCode" class="highlight"></span></div>
+                <div class="timer-container">⏱️ <span id="gameTimer">00:00</span></div>
+                <div id="turnIndicator" class="turn-indicator">Waiting for players...</div>
+                <button id="hintBtn" class="secondary-btn hint-btn">
+                    💡 Hint (<span id="hintCount">5</span>)
+                </button>
+            </div>
+
+            <div class="board-container">
+                <!-- Player 2 (Top) Info -->
+                <div class="player-info p2-info">
+                    <div class="avatar">P2</div>
+                    <div class="name-score-wrapper">
+                        <div class="name" id="p2Name">Waiting...</div>
+                        <div class="score">Score: <span id="p2Score">32</span></div>
+                    </div>
+                </div>
+
+                <!-- The Board -->
+                <div class="board" id="igisoroBoard">
+                    <!-- Board will be generated via JS -->
+                </div>
+
+                <!-- Player 1 (Bottom) Info -->
+                <div class="player-info p1-info">
+                    <div class="avatar">P1</div>
+                    <div class="name-score-wrapper">
+                        <div class="name" id="p1Name">Waiting...</div>
+                        <div class="score">Score: <span id="p1Score">32</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overlays for decisions -->
+            <div id="decisionOverlay" class="overlay hidden">
+                <div class="glass-panel decision-panel">
+                    <h3 id="decisionTitle">Action Required</h3>
+                    <p id="decisionText">Choose your move.</p>
+                    <div class="decision-buttons" id="decisionButtons">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div id="gameOverOverlay" class="overlay hidden">
+                <div class="glass-panel text-center">
+                    <h2>Game Over!</h2>
+                    <h3 id="winnerText" class="highlight mb-4"></h3>
+                    <button id="leaveGameBtn" class="primary-btn">Return to Lobby</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">Message</div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
